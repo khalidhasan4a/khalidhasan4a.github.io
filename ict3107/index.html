@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT 3107 — Component Diagram | Md. Khalid Hasan</title>
+<meta name="description" content="UML Component Diagram: theory, notation, worked example and quiz. Prepared by Md Khalid Hasan, IT24013.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#3f0e18;--maroon:#6b1626;--mid:#8a2032;--gold:#c9a24b;--gold-dim:#7d6529;--bg:#f2e8d9;--card:#fffaf1;--line:#e4d5bc;--ink:#2a1d17;--dim:#6b584c;--on:#f3e6da;--on-dim:#d9b9bd;
+--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.strip{background:var(--deep);color:var(--on-dim);font:500 11.5px var(--mono);letter-spacing:.06em;padding:10px 0}
+.strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.strip a{color:var(--gold);text-decoration:none}.strip a:hover{color:var(--on)}
+header{background:linear-gradient(160deg,var(--deep),var(--maroon) 60%,var(--mid));color:var(--on);padding:40px 0 44px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:14px;color:var(--gold);font:500 12px var(--mono);letter-spacing:.08em}
+.brand img{width:54px;height:54px;object-fit:contain;background:#fff;border:2px solid var(--gold);border-radius:50%;padding:3px}
+h1{font:800 clamp(32px,6vw,52px)/1.15 var(--serif);margin:0 0 12px}
+.by{margin:0;color:var(--on-dim)}.by b{color:var(--on)}
+.teacher{border:1px solid rgba(201,162,75,.55);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--on-dim);background:rgba(0,0,0,.14)}
+.teacher small{display:block;font:500 11px var(--mono);color:var(--gold);letter-spacing:.08em}
+.teacher b{display:block;color:var(--on);font:700 18px var(--serif)}.teacher a{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:2px solid var(--gold)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--on-dim);text-decoration:none;padding:13px 16px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{color:var(--on)}nav a[aria-current=page]{color:var(--gold);border-color:var(--gold)}
+main.wrap{padding-top:32px;padding-bottom:56px;min-height:60vh}
+.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:18px}
+h2{font:700 26px var(--serif);margin:0 0 6px}h3{font:700 19px var(--serif);color:var(--maroon);margin:0 0 10px}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}ul,ol{padding-left:20px;margin:0}li{margin-bottom:5px}
+main a{color:var(--maroon)}.lead{color:var(--dim);margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chips span{font:500 11.5px var(--mono);border:1px solid rgba(107,22,38,.25);background:rgba(107,22,38,.07);color:var(--maroon);padding:4px 11px;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .card{margin:0 0 18px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th{background:var(--maroon);color:var(--on);text-align:left}th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+code{font-family:var(--mono);font-size:.9em;background:#f4e9d4;padding:1px 5px;border-radius:4px}
+.fig{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+svg{display:block;width:100%;height:auto;margin:auto;max-width:950px}
+.box{fill:#fdf4e1;stroke:var(--maroon);stroke-width:1.8}.outer{fill:#fffcf6;stroke:var(--maroon);stroke-width:2}
+.ic rect{fill:#fff;stroke:var(--maroon);stroke-width:1.2}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.7}.dash{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:7 5}
+.head{fill:none;stroke:var(--ink);stroke-width:1.5}.tri{fill:#fff;stroke:var(--ink)}
+.ball{fill:#fff;stroke:var(--ink);stroke-width:1.7}.port{fill:#fff;stroke:var(--maroon);stroke-width:2}
+text{font-family:var(--sans);fill:var(--ink)}.t{font-size:13px;font-weight:600}.st{font:500 12px var(--mono);fill:var(--dim)}.nm{font-size:15px;font-weight:700}.note{font-size:12px;fill:var(--gold-dim);font-style:italic}
+.pick{cursor:pointer;outline:none}.pick:hover .box,.pick:focus-visible .box{fill:#f8e6bb}.pick.on .box{fill:#f3d98f;stroke-width:3}
+#info{border-left:5px solid var(--gold)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:14px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--on);display:grid;place-items:center;font:700 13px var(--mono)}
+.q{border:0;padding:0;margin:0 0 20px}.q legend{font-weight:700;margin-bottom:8px;padding:0}
+.q label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px;cursor:pointer;background:#fff}
+.q label:hover{border-color:var(--gold)}.q label.ok{background:#e3f1df;border-color:#4d8a3f}.q label.no{background:#f8dede;border-color:#a83a3a}
+.why{font-size:13.5px;color:var(--dim)}
+button{font:600 14px var(--sans);border-radius:8px;border:1px solid var(--maroon);padding:10px 20px;cursor:pointer;background:var(--maroon);color:var(--on)}
+button.alt{background:transparent;color:var(--maroon)}
+#score{font-weight:700;margin-left:12px}
+footer{background:var(--deep);color:var(--on-dim);text-align:center;padding:28px 20px;font:500 12px var(--mono)}footer a{color:var(--gold)}
+@media(max-width:720px){.hero,.two{grid-template-columns:1fr}.two{gap:0}.card{padding:18px 16px}}
+@media print{nav,.strip,button{display:none}.view[hidden]{display:block}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>ICT 3107 · SOFTWARE ENGINEERING AND PROJECT MANAGEMENT</span><a href="../">← My Portfolio</a></div></div>
+<header><div class="wrap hero">
+<div>
+<div class="brand"><img src="../mbstu-logo.png" alt="MBSTU logo"><span>DEPT. OF ICT, MBSTU</span></div>
+<h1>UML Component Diagram</h1>
+<p class="by">Prepared by <b>Md Khalid Hasan</b> · ID <b>IT24013</b></p>
+</div>
+<div class="teacher"><small>COURSE TEACHER</small><b>Prof. Dr. Ziaur Rahman</b>Dept. of ICT, MBSTU<br><a href="https://rahmanziaur.github.io/" target="_blank" rel="noopener">rahmanziaur.github.io ↗</a></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#class" data-v="theory">📘 Theory</a><a href="#notation" data-v="notation">🔣 Notation</a><a href="#diagram" data-v="diagram">📐 Diagram</a><a href="#example" data-v="example">✏️ Example</a><a href="#quiz" data-v="quiz">📝 Quiz</a>
+</div></nav>
+<main class="wrap">
+
+<section class="view" id="v-theory">
+<h2>What is a Component Diagram?</h2>
+<p class="lead">It shows how a system is split into replaceable parts, and how those parts connect through interfaces.</p>
+<div class="chips"><span>Type: Structural</span><span>Used in: Architecture and Design</span><span>Maps to: Modules, libraries, services</span></div>
+<div class="card"><h3>1. Definition</h3><p>A <b>component diagram</b> is a UML structural diagram that shows the <b>components</b> of a system, the <b>interfaces</b> they provide and require, and the <b>dependencies</b> between them. It gives a high-level, static view of the software architecture.</p></div>
+<div class="card"><h3>2. What is a component?</h3><p>A component is a <b>modular part</b> of a system that hides its contents and can be <b>replaced</b> by another component offering the same interfaces. Examples: a payment module, an authentication service, a <code>.jar</code> library's logic, a database access layer.</p>
+<ul><li><b>Encapsulated:</b> others see only its interfaces, not its code.</li><li><b>Replaceable:</b> it can be swapped without changing its clients.</li><li><b>Reusable:</b> it can be used in more than one system.</li><li><b>Composable:</b> it can contain classes or smaller components.</li></ul></div>
+<div class="two">
+<div class="card"><h3>3. Why use it?</h3><ul><li>Plan the architecture before coding.</li><li>Divide work among team members.</li><li>See which parts a change will affect.</li><li>Find reusable and third-party parts.</li><li>Explain the system to developers and stakeholders.</li></ul></div>
+<div class="card"><h3>4. Black-box and white-box</h3><p><b>Black-box (external) view:</b> only the component and its interfaces are shown. It answers <i>what</i> the component offers and needs.</p><p><b>White-box (internal) view:</b> the inner parts and their connections are shown. It answers <i>how</i> the component works.</p></div>
+</div>
+<div class="card"><h3>5. Component diagram and other diagrams</h3><div class="tw"><table><tr><th>Diagram</th><th>Main unit</th><th>Question it answers</th></tr>
+<tr><td>Class</td><td>Class</td><td>What data and operations exist in the code?</td></tr>
+<tr><td>Package</td><td>Package</td><td>How is the model or code grouped?</td></tr>
+<tr><td><b>Component</b></td><td>Component</td><td>What are the replaceable parts and their contracts?</td></tr>
+<tr><td>Deployment</td><td>Node, artifact</td><td>Where does the software run?</td></tr></table></div></div>
+</section>
+
+<section class="view" id="v-notation" hidden>
+<h2>Notation</h2><p class="lead">The symbols you need to read and draw a component diagram.</p>
+<div class="card"><h3>Component and interfaces</h3><p>A component is a rectangle with the <code>«component»</code> keyword, a small component icon, or both.</p><div class="fig"><svg viewBox="0 0 720 200" style="min-width:640px" role="group" aria-label="A component with one provided and one required interface"><defs><marker id="ao" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" class="head"/></marker><marker id="at" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 z" class="tri"/></marker></defs><g class="cmp"><rect class="box" x="250" y="50" width="220" height="100" rx="3"/><g class="ic"><rect x="448" y="58" width="13" height="17"/><rect x="444" y="61" width="8" height="4"/><rect x="444" y="68" width="8" height="4"/></g><text x="360.0" y="96.0" class="st" text-anchor="middle">«component»</text><text x="360.0" y="116.0" class="nm" text-anchor="middle">OrderService</text></g><path d="M250,100 H165" class="ln"/><circle cx="156" cy="100" r="9" class="ball"/><text x="156" y="130" class="t" text-anchor="middle">IOrder</text><text x="156" y="172" class="note" text-anchor="middle">provided interface</text><text x="156" y="188" class="note" text-anchor="middle">(ball / lollipop)</text><path d="M470,100 H555" class="ln"/><path d="M570,85 A15,15 0 0 1 570,115" class="ln"/><text x="570" y="140" class="t" text-anchor="middle">IPayment</text><text x="570" y="172" class="note" text-anchor="middle">required interface</text><text x="570" y="188" class="note" text-anchor="middle">(socket)</text><text x="360" y="30" class="note" text-anchor="middle">component icon and «component» keyword</text></svg></div></div>
+<div class="card"><h3>Symbols</h3><div class="tw"><table><tr><th>Element</th><th>Notation</th><th>Meaning</th></tr>
+<tr><td>Component</td><td>Rectangle with «component» / icon</td><td>A modular, replaceable part</td></tr>
+<tr><td>Provided interface</td><td>Ball <code>—○</code></td><td>A service the component offers</td></tr>
+<tr><td>Required interface</td><td>Socket <code>—⊂</code></td><td>A service the component needs</td></tr>
+<tr><td>Assembly connector</td><td>Ball fitted into socket</td><td>One component supplies what another requires</td></tr>
+<tr><td>Port</td><td>Small square on the boundary</td><td>A named interaction point</td></tr>
+<tr><td>Delegation connector</td><td>Connector between a port and an inner part</td><td>Forwards requests into or out of the component</td></tr>
+<tr><td>Dependency</td><td>Dashed line, open arrow</td><td>The client needs the supplier</td></tr>
+<tr><td>Realization</td><td>Dashed line, hollow triangle</td><td>An element implements an interface or a component's specification</td></tr>
+<tr><td>Artifact</td><td>Rectangle with «artifact»</td><td>A physical file, such as .jar, .dll or .exe</td></tr></table></div></div>
+<div class="card"><h3>Ports and delegation (white-box view)</h3><p>A request for <b>IOrder</b> enters through the left port and is handled by OrderController. The need for <b>IPayment</b> leaves through the right port.</p><div class="fig"><svg viewBox="0 0 920 380" style="min-width:640px" role="group" aria-label="White-box view of OrderService with ports and delegation connectors"><defs><marker id="wo" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" class="head"/></marker><marker id="wt" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 z" class="tri"/></marker></defs><rect x="150" y="40" width="620" height="300" rx="4" class="outer"/><g class="ic"><rect x="742" y="50" width="13" height="17"/><rect x="738" y="53" width="8" height="4"/><rect x="738" y="60" width="8" height="4"/></g><text x="460" y="68" class="nm" text-anchor="middle">«component» OrderService</text><g class="cmp"><rect class="box" x="230" y="140" width="190" height="90" rx="3"/><g class="ic"><rect x="398" y="148" width="13" height="17"/><rect x="394" y="151" width="8" height="4"/><rect x="394" y="158" width="8" height="4"/></g><text x="325.0" y="181.0" class="st" text-anchor="middle">«component»</text><text x="325.0" y="201.0" class="nm" text-anchor="middle">OrderController</text></g><g class="cmp"><rect class="box" x="495" y="140" width="180" height="90" rx="3"/><g class="ic"><rect x="653" y="148" width="13" height="17"/><rect x="649" y="151" width="8" height="4"/><rect x="649" y="158" width="8" height="4"/></g><text x="585.0" y="181.0" class="st" text-anchor="middle">«component»</text><text x="585.0" y="201.0" class="nm" text-anchor="middle">PaymentAdapter</text></g><path d="M70,185 H81" class="ln"/><circle cx="70" cy="185" r="9" class="ball"/><text x="70" y="213" class="t" text-anchor="middle">IOrder</text><path d="M79,185 H143" class="ln"/><rect x="143" y="178" width="14" height="14" class="port"/><path d="M157,185 H230" class="dash" marker-end="url(#wo)"/><text x="192" y="172" class="st" text-anchor="middle">«delegate»</text><path d="M495,185 H469" class="ln"/><circle cx="460" cy="185" r="9" class="ball"/><path d="M420,185 H445" class="ln"/><path d="M460,170 A15,15 0 0 0 460,200" class="ln"/><text x="458" y="215" class="t" text-anchor="middle">ICharge</text><path d="M675,185 H763" class="dash" marker-end="url(#wo)"/><text x="722" y="172" class="st" text-anchor="middle">«delegate»</text><rect x="763" y="178" width="14" height="14" class="port"/><path d="M777,185 H840" class="ln"/><path d="M855,170 A15,15 0 0 1 855,200" class="ln"/><text x="852" y="223" class="t" text-anchor="middle">IPayment</text><text x="150" y="364" class="note" text-anchor="start">□ = port on the boundary</text></svg></div></div>
+<div class="card"><h3>Artifacts</h3><p>A component is a logical part. An <b>artifact</b> is the physical file that implements (manifests) it.</p><div class="fig"><svg viewBox="0 0 720 180" style="min-width:640px" role="group" aria-label="An artifact manifesting a component"><defs><marker id="co" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" class="head"/></marker><marker id="ct" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 z" class="tri"/></marker></defs><g class="cmp"><rect class="box" x="60" y="50" width="200" height="90" rx="3"/><g class="ic"><rect x="238" y="58" width="13" height="17"/><rect x="234" y="61" width="8" height="4"/><rect x="234" y="68" width="8" height="4"/></g><text x="160.0" y="91.0" class="st" text-anchor="middle">«component»</text><text x="160.0" y="111.0" class="nm" text-anchor="middle">PaymentService</text></g><g class="cmp"><rect class="box" x="480" y="50" width="200" height="90" rx="3"/><text x="580" y="91" class="st" text-anchor="middle">«artifact»</text><text x="580" y="111" class="nm" text-anchor="middle">payment.jar</text></g><path d="M480,95 H260" class="dash" marker-end="url(#co)"/><text x="370" y="82" class="st" text-anchor="middle">«manifest»</text></svg></div></div>
+<div class="card"><h3>Common stereotypes</h3><ul><li><code>«subsystem»</code>: a large unit made of related components.</li><li><code>«service»</code>: a stateless functional component.</li><li><code>«specification»</code>: defines interfaces without the implementation.</li><li><code>«realization»</code>: implements a specification.</li></ul></div>
+</section>
+
+<section class="view" id="v-diagram" hidden>
+<h2>Online Shopping System</h2><p class="lead">Click or tap any component to see its role and interfaces.</p>
+<div class="card"><div class="fig"><svg viewBox="0 0 950 540" style="min-width:640px" role="group" aria-label="Component diagram of an online shopping system"><defs><marker id="mo" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" class="head"/></marker><marker id="mt" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L15,8 L1,15 z" class="tri"/></marker></defs><g class="cmp pick" data-k="web" tabindex="0" role="button" aria-label="WebApp details"><rect class="box" x="30" y="60" width="180" height="90" rx="3"/><g class="ic"><rect x="188" y="68" width="13" height="17"/><rect x="184" y="71" width="8" height="4"/><rect x="184" y="78" width="8" height="4"/></g><text x="120.0" y="101.0" class="st" text-anchor="middle">«component»</text><text x="120.0" y="121.0" class="nm" text-anchor="middle">WebApp</text></g><g class="cmp pick" data-k="mob" tabindex="0" role="button" aria-label="MobileApp details"><rect class="box" x="30" y="330" width="180" height="90" rx="3"/><g class="ic"><rect x="188" y="338" width="13" height="17"/><rect x="184" y="341" width="8" height="4"/><rect x="184" y="348" width="8" height="4"/></g><text x="120.0" y="371.0" class="st" text-anchor="middle">«component»</text><text x="120.0" y="391.0" class="nm" text-anchor="middle">MobileApp</text></g><g class="cmp pick" data-k="order" tabindex="0" role="button" aria-label="OrderService details"><rect class="box" x="370" y="195" width="200" height="90" rx="3"/><g class="ic"><rect x="548" y="203" width="13" height="17"/><rect x="544" y="206" width="8" height="4"/><rect x="544" y="213" width="8" height="4"/></g><text x="470.0" y="236.0" class="st" text-anchor="middle">«component»</text><text x="470.0" y="256.0" class="nm" text-anchor="middle">OrderService</text></g><g class="cmp pick" data-k="cat" tabindex="0" role="button" aria-label="CatalogService details"><rect class="box" x="720" y="40" width="200" height="90" rx="3"/><g class="ic"><rect x="898" y="48" width="13" height="17"/><rect x="894" y="51" width="8" height="4"/><rect x="894" y="58" width="8" height="4"/></g><text x="820.0" y="81.0" class="st" text-anchor="middle">«component»</text><text x="820.0" y="101.0" class="nm" text-anchor="middle">CatalogService</text></g><g class="cmp pick" data-k="pay" tabindex="0" role="button" aria-label="PaymentService details"><rect class="box" x="720" y="195" width="200" height="90" rx="3"/><g class="ic"><rect x="898" y="203" width="13" height="17"/><rect x="894" y="206" width="8" height="4"/><rect x="894" y="213" width="8" height="4"/></g><text x="820.0" y="236.0" class="st" text-anchor="middle">«component»</text><text x="820.0" y="256.0" class="nm" text-anchor="middle">PaymentService</text></g><g class="cmp pick" data-k="note" tabindex="0" role="button" aria-label="NotificationService details"><rect class="box" x="720" y="350" width="200" height="90" rx="3"/><g class="ic"><rect x="898" y="358" width="13" height="17"/><rect x="894" y="361" width="8" height="4"/><rect x="894" y="368" width="8" height="4"/></g><text x="820.0" y="391.0" class="st" text-anchor="middle">«component»</text><text x="820.0" y="411.0" class="nm" text-anchor="middle">NotificationService</text></g><g class="cmp pick" data-k="db" tabindex="0" role="button" aria-label="OrderDatabase details"><rect class="box" x="370" y="430" width="200" height="90" rx="3"/><g class="ic"><rect x="548" y="438" width="13" height="17"/><rect x="544" y="441" width="8" height="4"/><rect x="544" y="448" width="8" height="4"/></g><text x="470.0" y="471.0" class="st" text-anchor="middle">«component»</text><text x="470.0" y="491.0" class="nm" text-anchor="middle">OrderDatabase</text></g><path d="M370,240 H309" class="ln"/><circle cx="300" cy="240" r="9" class="ball"/><text x="300" y="268" class="t" text-anchor="middle">IOrder</text><path d="M210,105 H250 V222 L285,232" class="ln"/><path d="M210,375 H250 V258 L285,248" class="ln"/><path d="M297.6,225.2 A15,15 0 0 0 286.2,246.1" class="ln"/><path d="M286.2,233.9 A15,15 0 0 0 297.6,254.8" class="ln"/><path d="M720,85 H654" class="ln"/><circle cx="645" cy="85" r="9" class="ball"/><text x="645" y="62" class="t" text-anchor="middle">ICatalog</text><path d="M520,195 V85 H630" class="ln"/><path d="M645,70 A15,15 0 0 0 645,100" class="ln"/><path d="M720,240 H654" class="ln"/><circle cx="645" cy="240" r="9" class="ball"/><text x="645" y="268" class="t" text-anchor="middle">IPayment</text><path d="M570,240 H630" class="ln"/><path d="M645,225 A15,15 0 0 0 645,255" class="ln"/><path d="M720,395 H654" class="ln"/><circle cx="645" cy="395" r="9" class="ball"/><text x="645" y="423" class="t" text-anchor="middle">INotify</text><path d="M520,285 V395 H630" class="ln"/><path d="M645,380 A15,15 0 0 0 645,410" class="ln"/><path d="M420,285 V430" class="dash" marker-end="url(#mo)"/><text x="412" y="362" class="st" text-anchor="end">«use»</text></svg></div><p class="why">Ball = provided · Socket = required · Dashed arrow = dependency</p></div>
+<div class="card" id="info" aria-live="polite"><h3>Select a component</h3><p>Its details will appear here.</p></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+<h2>Worked Example</h2><p class="lead">How the online shopping diagram is built from requirements.</p>
+<div class="card"><h3>Requirements</h3><p>Customers use a web app or a mobile app to place orders. The system checks products in a catalogue, takes payment, stores the order and sends a confirmation message.</p></div>
+<div class="card"><ol class="steps">
+<li><b>Identify components.</b> Group related responsibilities: WebApp, MobileApp, OrderService, CatalogService, PaymentService, NotificationService, OrderDatabase.</li>
+<li><b>Define provided interfaces.</b> OrderService provides <code>IOrder</code>; CatalogService <code>ICatalog</code>; PaymentService <code>IPayment</code>; NotificationService <code>INotify</code>.</li>
+<li><b>Define required interfaces.</b> Both apps require <code>IOrder</code>. OrderService requires <code>ICatalog</code>, <code>IPayment</code> and <code>INotify</code>.</li>
+<li><b>Connect them.</b> Fit each socket to the matching ball (assembly connector).</li>
+<li><b>Add other dependencies.</b> OrderService uses OrderDatabase, shown by a dashed «use» arrow.</li>
+<li><b>Review.</b> Every required interface has a provider, and each component has one clear job. See the <a href="#diagram">Diagram</a>.</li></ol></div>
+<div class="card"><h3>The same idea in Java</h3><pre style="overflow-x:auto;margin:0"><code style="display:block;padding:14px">interface IPayment { boolean pay(double amount); }
+
+class PaymentService implements IPayment {  // provides IPayment
+    public boolean pay(double amount) { return amount > 0; }
+}
+
+class OrderService {  // requires IPayment
+    private final IPayment payment;
+    OrderService(IPayment payment) { this.payment = payment; }
+    boolean placeOrder(double total) { return payment.pay(total); }
+}
+
+// assembly: connect the socket to the ball
+OrderService orders = new OrderService(new PaymentService());</code></pre></div>
+<div class="two">
+<div class="card"><h3>Good practice</h3><ul><li>Name components by responsibility.</li><li>Connect through interfaces.</li><li>Keep cohesion high and coupling low.</li><li>Show one level of detail per diagram.</li></ul></div>
+<div class="card"><h3>Common mistakes</h3><ul><li>Swapping the ball and the socket.</li><li>Drawing every class as a component.</li><li>Leaving a required interface unconnected without reason.</li><li>Mixing in hardware nodes (use a deployment diagram).</li></ul></div>
+</div>
+<div class="card"><h3>Practice</h3><p>Draw a component diagram for a <b>Library Management System</b> with LibraryUI, LoanService, BookCatalog, MemberService and LibraryDatabase. Mark each provided and required interface.</p></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+<h2>Quick Quiz</h2><p class="lead">Five questions to check your understanding.</p>
+<form class="card" id="quiz"><div id="qs"></div><button type="submit">Check answers</button> <button type="reset" class="alt">Reset</button><span id="score" aria-live="polite"></span></form>
+</section>
+</main>
+<footer>ICT 3107 · Software Engineering and Project Management · Dept. of ICT, MBSTU<br>Prepared by Md Khalid Hasan (IT24013) · <a href="https://khalidhasan4a.github.io/">khalidhasan4a.github.io</a></footer>
+<script>
+const views=['theory','notation','diagram','example','quiz'];
+function show(){
+  let v=location.hash.slice(1);
+  if(!views.includes(v)) v='theory';            // #class and #component open Theory
+  views.forEach(n=>document.getElementById('v-'+n).hidden=n!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',()=>{show();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,n.offsetTop)});show();
+
+const info={
+ web:['WebApp','The browser front end used by customers.','—','IOrder'],
+ mob:['MobileApp','The phone front end used by customers.','—','IOrder'],
+ order:['OrderService','Controls the order process from checkout to confirmation. It also uses OrderDatabase.','IOrder','ICatalog, IPayment, INotify'],
+ cat:['CatalogService','Supplies product details, price and stock.','ICatalog','—'],
+ pay:['PaymentService','Processes customer payments.','IPayment','—'],
+ note:['NotificationService','Sends order confirmations by email or SMS.','INotify','—'],
+ db:['OrderDatabase','Stores order records.','—','—']};
+document.querySelectorAll('.pick').forEach(g=>{
+  const pick=()=>{document.querySelectorAll('.pick').forEach(x=>x.classList.toggle('on',x===g));
+    const [n,d,p,r]=info[g.dataset.k];
+    document.getElementById('info').innerHTML=`<h3>${n}</h3><p>${d}</p><p><b>Provides:</b> ${p}<br><b>Requires:</b> ${r}</p>`};
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+
+// [question, options, correct index, reason]
+const Q=[
+ ['A component diagram is which type of UML diagram?',['Behavioural','Structural','Interaction'],1,'It shows the static structure of a system.'],
+ ['What does the ball (lollipop) symbol mean?',['Required interface','Port','Provided interface'],2,'The component offers that service.'],
+ ['A small square on the boundary of a component is a…',['Port','Artifact','Node'],0,'A port is an interaction point.'],
+ ['Which connector joins a ball to a socket?',['Delegation connector','Assembly connector','Generalization'],1,'It links a provider with a requirer.'],
+ ['Which is an artifact?',['payment.jar','IPayment','«subsystem»'],0,'An artifact is a physical file.']];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="why" hidden>${q[3]}</div></fieldset>`).join('');
+const f=document.getElementById('quiz'),score=document.getElementById('score');
+function clear(){f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));f.querySelectorAll('.why').forEach(w=>w.hidden=true);score.textContent=''}
+f.addEventListener('submit',e=>{e.preventDefault();clear();let s=0;
+  f.querySelectorAll('.q').forEach((el,i)=>{const l=el.querySelectorAll('label'),c=el.querySelector('input:checked');
+    l[Q[i][2]].classList.add('ok');
+    if(c){+c.value===Q[i][2]?s++:c.parentElement.classList.add('no')}
+    el.querySelector('.why').hidden=false});
+  score.textContent=`Score: ${s} / ${Q.length}`});
+f.addEventListener('reset',clear);
+</script>
+</body>
+</html>
